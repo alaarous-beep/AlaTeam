@@ -1,26 +1,6 @@
-# SwimCoach Pro — English Edition
-
-Free coach-focused PWA for swimmer management, six-lane timing, workouts, race results, attendance and backup.
-
-## Publish with GitHub Pages
-1. Create a public repository named `swimcoach-pro`.
-2. Upload the CONTENTS of this folder to the repository root (not the ZIP file itself).
-3. Open Settings > Pages.
-4. Choose Deploy from a branch, select `main` and `/(root)`, then Save.
-5. Open the Pages URL in Chrome and choose Install app / Add to Home screen.
-
-## Included
-- Two training teams: Performance and High Performance.
-- Six lanes, each with four swimmer assignment slots (24 total per session).
-- Lane stopwatch with manual split recording for each assigned swimmer.
-- Swimmer profiles and groups.
-- Workout builder and distance totals.
-- Race results and best-time summaries.
-- Daily attendance.
-- Local storage and JSON backup/restore.
-- Offline app shell after first successful load.
-
-## Current limitations
-- Lap timing is manual; no automatic wall-touch detection.
-- Data is stored separately on each device. Transfer it with JSON export/import.
-- Automatic Wi-Fi sync is not included yet.
+# SwimCoach Pro v1.1
+Coach-focused PWA. All predefined swimming groups and level fields have been removed.
+Features: swimmer records (without groups), six-lane manual stopwatch, workout builder, results and best-time summary, attendance, JSON backup/restore, offline cache.
+Publish on GitHub Pages: upload the CONTENTS of this folder to the repository root; Settings > Pages > Deploy from a branch > main > /(root) > Save.
+Install: open the published HTTPS URL in the browser and choose Install app / Add to Home Screen.
+Data is local to each browser/device. To transfer, export JSON on one device and import on the other. Automatic Wi-Fi sync is not included in this release.
