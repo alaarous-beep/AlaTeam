@@ -1,12 +1,137 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#082f49"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css"><title>SwimCoach Pro</title></head><body>
-<header><div class="logo">🌊 SwimCoach Pro</div><span>Coach workspace · 25m pool · 6 lanes</span></header>
-<nav><button data-page="home" class="sel">Dashboard</button><button data-page="swimmers">Swimmers</button><button data-page="timer">Stopwatch</button><button data-page="workouts">Workouts</button><button data-page="results">Results</button><button data-page="attendance">Attendance</button><button data-page="backup">Backup</button></nav>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082f49">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<title>SwimCoach Pro</title>
+</head>
+<body>
+<header><div class="logo">🌊 SwimCoach Pro</div><span>Team Performance · High Performance</span></header>
+<nav>
+  <button data-page="home" class="sel">Dashboard</button>
+  <button data-page="swimmers">Swimmers</button>
+  <button data-page="timer">Stopwatch</button>
+  <button data-page="workouts">Workouts</button>
+  <button data-page="results">Results</button>
+  <button data-page="attendance">Attendance</button>
+  <button data-page="backup">Backup</button>
+</nav>
 <main>
-<section id="home" class="page show"><h1>Coach Dashboard</h1><div class="stats" id="stats"></div><div class="panel"><h2>Quick actions</h2><button data-go="swimmers">Add swimmer</button> <button data-go="timer">Open stopwatch</button> <button data-go="workouts">Create workout</button></div><div class="panel"><h2>Recent results</h2><div id="recent"></div></div></section>
-<section id="swimmers" class="page"><h1>Swimmers</h1><div class="panel"><h2>Add swimmer</h2><div class="form"><input id="sname" placeholder="Swimmer name"><input id="dob" type="date"><input id="notes" placeholder="Notes"><button id="addsw">Add swimmer</button></div></div><div id="swimmerlist" class="cards"></div></section>
-<section id="timer" class="page"><h1>Six-lane stopwatch</h1><p>Press Start, then Split at each wall touch. Split distance uses the selected pool length.</p><label>Pool length <select id="pool"><option value="25">25m</option><option value="50">50m</option></select></label><div id="lanes" class="lanes"></div></section>
-<section id="workouts" class="page"><h1>Workout builder</h1><div class="panel"><div class="form"><input id="wname" placeholder="Workout name"><input id="wdate" type="date"><input id="dist" type="number" placeholder="Distance (m)"><select id="kind"><option>Warm-up</option><option>Technique</option><option>Kick</option><option>Pull</option><option>Main Set</option><option>Sprint</option><option>Cool Down</option></select><input id="wnote" placeholder="Details / rest"><button id="addset">Add set</button></div><div id="sets"></div><h3>Total: <span id="total">0</span> m</h3><button id="savework">Save workout</button></div><div class="panel"><h2>Saved workouts</h2><div id="worklist"></div></div></section>
-<section id="results" class="page"><h1>Results & performance</h1><div class="panel"><div class="form"><select id="rname"></select><select id="event"><option>50 Free</option><option>100 Free</option><option>200 Free</option><option>50 Back</option><option>100 Back</option><option>50 Breast</option><option>100 Breast</option><option>50 Fly</option><option>100 Fly</option><option>200 IM</option></select><input id="time" placeholder="Time e.g. 00:32.45"><input id="rdate" type="date"><input id="meet" placeholder="Meet / notes"><button id="addresult">Save result</button></div></div><div class="panel" id="resultlist"></div><div class="panel"><h2>Best times</h2><div id="best"></div></div></section>
-<section id="attendance" class="page"><h1>Attendance</h1><div class="panel"><label>Date <input id="aday" type="date"></label><div id="attlist"></div><button id="saveatt">Save attendance</button></div></section>
-<section id="backup" class="page"><h1>Backup & restore</h1><div class="panel"><p>Export your swimmers, workouts, results and attendance to move your data between devices.</p><button id="export">Download backup</button><hr><input type="file" id="importfile" accept=".json"><button id="import">Import backup (replaces current data)</button><p class="note">This version stores data locally on each device. Transfer a backup file to move data; automatic device sync is not enabled yet.</p></div></section>
-</main><div id="toast"></div><script src="app.js"></script></body></html>
+
+<section id="home" class="page show">
+  <h1>Coach Dashboard</h1>
+  <div class="stats" id="stats"></div>
+  <div class="panel"><h2>Quick actions</h2>
+    <button data-go="swimmers">Add swimmer</button>
+    <button data-go="timer">Open stopwatch</button>
+    <button data-go="workouts">Create workout</button>
+  </div>
+  <div class="panel"><h2>Recent results</h2><div id="recent"></div></div>
+</section>
+
+<section id="swimmers" class="page">
+  <h1>Swimmers</h1>
+  <div class="panel"><h2>Add swimmer</h2>
+    <div class="form">
+      <input id="sname" placeholder="Swimmer name">
+      <select id="sgroup"></select>
+      <input id="dob" type="date">
+      <input id="notes" placeholder="Notes">
+      <button id="addsw">Add swimmer</button>
+    </div>
+  </div>
+  <label>Show <select id="sfilter"></select></label>
+  <div id="swimmerlist" class="cards"></div>
+</section>
+
+<section id="timer" class="page">
+  <h1>Six-lane stopwatch</h1>
+  <p>Choose the swimmer and event, press Start, then Split at each wall touch. When the swimmer finishes, press Save result. Split distance uses the selected pool length.</p>
+  <label>Pool length
+    <select id="pool"><option value="25">25m</option><option value="50">50m</option></select>
+  </label>
+  <datalist id="swl"></datalist>
+  <div id="lanes" class="lanes"></div>
+</section>
+
+<section id="workouts" class="page">
+  <h1>Workout builder</h1>
+  <div class="panel">
+    <div class="form">
+      <input id="wname" placeholder="Workout name">
+      <select id="wgroup"></select>
+      <input id="wdate" type="date">
+      <input id="dist" type="number" placeholder="Distance (m)">
+      <select id="kind"><option>Warm-up</option><option>Technique</option><option>Kick</option><option>Pull</option><option>Main Set</option><option>Sprint</option><option>Cool Down</option></select>
+      <input id="wnote" placeholder="Details / rest">
+      <button id="addset">Add set</button>
+    </div>
+    <div id="sets"></div>
+    <h3>Total: <span id="total">0</span> m</h3>
+    <button id="savework">Save workout</button>
+  </div>
+  <div class="panel"><h2>Saved workouts</h2><div id="worklist"></div></div>
+</section>
+
+<section id="results" class="page">
+  <h1>Results &amp; performance</h1>
+  <div class="panel">
+    <div class="form">
+      <select id="rname"></select>
+      <select id="event"></select>
+      <input id="time" placeholder="Time e.g. 32.45 or 8:30.12">
+      <select id="rcourse"><option>25m</option><option>50m</option></select>
+      <input id="rdate" type="date">
+      <input id="meet" placeholder="Meet / notes">
+      <button id="addresult">Save result</button>
+    </div>
+  </div>
+  <div class="panel"><h2>Import meet results</h2>
+    <p class="note">Meet Mobile cannot sync directly. Ask the meet host for the results export (Hy-Tek Meet Manager: File &rarr; Export &rarr; Results for Team Manager or SWIMS) and choose the ZIP or .CL2/.SD3 file here.</p>
+    <input type="file" id="mfile" accept=".zip,.cl2,.sd3">
+    <button id="mread">Read file</button>
+    <div id="mbox" style="display:none">
+      <div class="form"><label>Team <select id="mteam"></select></label>
+      <label><input type="checkbox" id="maddnew"> Add swimmers not found in the app</label></div>
+      <div id="mprev"></div>
+      <button id="mgo" style="display:none">Import these results</button>
+    </div>
+  </div>
+  <label>Show <select id="rfilter"></select></label>
+  <div class="panel" id="resultlist"></div>
+  <div class="panel"><h2>Best times</h2><div id="best"></div></div>
+</section>
+
+<section id="attendance" class="page">
+  <h1>Attendance</h1>
+  <div class="panel">
+    <div class="form">
+      <label>Date <input id="aday" type="date"></label>
+      <label>Group <select id="agroup"></select></label>
+    </div>
+    <div id="attlist"></div>
+    <button id="saveatt">Save attendance</button>
+  </div>
+</section>
+
+<section id="backup" class="page">
+  <h1>Backup &amp; restore</h1>
+  <div class="panel">
+    <p>Export your swimmers, workouts, results and attendance to move your data between devices.</p>
+    <button id="export">Download backup</button>
+    <hr>
+    <input type="file" id="importfile" accept=".json">
+    <button id="import">Import backup (replaces current data)</button>
+    <p class="note">This version stores data locally on each device. Transfer a backup file to move data; automatic device sync is not enabled yet.</p>
+  </div>
+</section>
+
+</main>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
